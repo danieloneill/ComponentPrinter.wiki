@@ -13,7 +13,7 @@ TabView {
 Button { text: 'Click me!'; onClicked: { console.log(myTextField.text); } }
 ```
 
-Alright, now click that button. You'll get a reference error claiming that **myTextField** cannot be found! Why? Well, that's because *Tab* items are instantiated in *Loader* components, which are sort-of sandboxed from the rest of the application. Basically QML in a *Loader* isn't aware of the app which instantiated it. (Not true, but, for the sake of implicit references, it is.)
+Alright, now click that button. You'll get a reference error claiming that **myTextField** cannot be found! Why? Well, that's because *Tab* items are instantiated in *Loader* components, which are sort-of sandboxed from the rest of the application. Basically the app isn't aware of QML instantiated in a *Loader* (at least with respect to implicit references).
 
 Fear not, there are a few ways to work around the issue. One quick, dirty, and not-recommended way is to reference the *Tab*'s item:
 
